@@ -1,2 +1,16 @@
-# OmSTU_Schedule_AirFlowControl
-Service built on Apache Airflow for automated collection and processing of OMSTU teacher schedules via API. Data проходит through an ETL pipeline and is stored in a structured format (HDFS), using RabbitMQ for inter-service communication. Includes DAG orchestration, error handling, and inter-task coordination.
+# OmSTU Schedule AirFlowControl
+
+Сервис для сбора и обработки расписания ОмГТУ с помощью Apache Airflow.
+
+## Возможности
+
+- Получение расписания преподавателей, групп и аудиторий через API.
+- Сохранение исходных данных в HDFS и обработка с помощью Spark.
+- Загрузка данных в ClickHouse для аналитики.
+- Поиск времени для переноса занятия с учётом занятости преподавателя, группы и аудитории.
+
+Запросы на поиск времени обрабатываются через RabbitMQ на основе данных, загруженных в ClickHouse.
+
+## Технологии
+
+Python, Apache Airflow, Apache Spark, Hadoop HDFS, ClickHouse, RabbitMQ, Docker Compose.
